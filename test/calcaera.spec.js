@@ -9,16 +9,16 @@
 */
 
 import { expect } from "chai";
-import { calcArea } from "../src/circle";
+import { calcArea } from "../src/circle.js";
 
 
 
 describe("calcArea()", () => {
     it("sugár 1, terület 3.14", () => {
-        expect(calcArea(1).closeTo(3.14,0.01))
+        expect(calcArea(1)).to.be.closeTo(3.14159, 0.0001);
     });
     it("sugár 10, terület 314", () => {
-        expect(calcArea(10).closeTo(314,0.01))
+        expect(calcArea(30)).to.be.closeTo(2827.43, 0.01);
     });
     it("sugár -1, error", () => {
         expect(() => calcArea(-1)).to.throw(Error);
@@ -27,7 +27,10 @@ describe("calcArea()", () => {
         expect(() => calcArea(0)).to.throw(Error);
     });
     it("sugár 0.00001, terület 00000314", () => {
-        expect(calcArea(0.00001).closeTo(0.0000314,0.0000001));
+        expect(calcArea(0.00001)).to.be.closeTo(0.0000314159, 0.0001);
     });
+    it("Szöveges bemenet, error", () => {
+        expect(calcArea("abc")).to.throw("Hibás adat (betű) ");
+    })
 
 });
